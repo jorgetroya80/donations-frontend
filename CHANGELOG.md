@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.23](https://github.com/jorgetroya80/donations-frontend/compare/donations-frontend-v0.3.22...donations-frontend-v0.3.23) (2026-11-28)
+
+
+### Bug Fixes
+
+* **deps:** bump i18next to 26.3.4 ([#230](https://github.com/jorgetroya80/donations-frontend/issues/230)) ([e43cd7b](https://github.com/jorgetroya80/donations-frontend/commit/e43cd7b6bfeea10bc57d017468351d65300aa7be))
+
 ## [0.3.22](https://github.com/jorgetroya80/donations-frontend/compare/donations-frontend-v0.3.21...donations-frontend-v0.3.22) (2026-11-25)
 
 
