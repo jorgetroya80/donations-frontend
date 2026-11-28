@@ -42,7 +42,7 @@
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "dayjs": "1.11.20",
-    "i18next": "26.0.6",
+    "i18next": "26.3.4",
     "ky": "2.0.2",
     "lucide-react": "1.8.0",
     "react": "19.2.8",
