@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.24](https://github.com/jorgetroya80/donations-frontend/compare/donations-frontend-v0.3.23...donations-frontend-v0.3.24) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump react-router to 8.5.1 ([#233](https://github.com/jorgetroya80/donations-frontend/issues/233)) ([7a3761d](https://github.com/jorgetroya80/donations-frontend/commit/7a3761db09a73f3636a32cf7125281b78e32830a))
+
 ## [0.3.23](https://github.com/jorgetroya80/donations-frontend/compare/donations-frontend-v0.3.22...donations-frontend-v0.3.23) (2026-11-28)
 
 
