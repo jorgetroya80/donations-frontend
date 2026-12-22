@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.25](https://github.com/jorgetroya80/donations-frontend/compare/donations-frontend-v0.3.24...donations-frontend-v0.3.25) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** bump vite to 8.1.7 ([#235](https://github.com/jorgetroya80/donations-frontend/issues/235)) ([e94a40a](https://github.com/jorgetroya80/donations-frontend/commit/e94a40aa6ff6d8571a1c1f94fe24a0e87fda0b22))
+
 ## [0.3.24](https://github.com/jorgetroya80/donations-frontend/compare/donations-frontend-v0.3.23...donations-frontend-v0.3.24) (2026-12-01)
 
 
