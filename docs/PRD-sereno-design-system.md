@@ -1,6 +1,6 @@
 # PRD: Sereno design system
 
-Status: proposed, not implemented. Owner: @jorgetroya80.
+Status: implemented in #219 (tokens) and #220 (controls). Owner: @jorgetroya80.
 Design reference (canvas with tokens, components and screens): https://claude.ai/code/artifact/533bcba1-9427-4c7f-9d29-b63ee03ab22a
 
 ## Problem Statement

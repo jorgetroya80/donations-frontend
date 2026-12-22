@@ -1,6 +1,6 @@
 # PRD: Sereno destructive alert
 
-Status: spec reviewed against code 2026-11-18, not implemented. Owner: @jorgetroya80.
+Status: implemented in #223. Owner: @jorgetroya80.
 Parent spec: `docs/PRD-sereno-design-system.md`. Plan it extends: `docs/plans/sereno-design-system.md`.
 Design reference: https://claude.ai/code/artifact/533bcba1-9427-4c7f-9d29-b63ee03ab22a (component "Alert", tone "danger"; screen "Acceso").
 
