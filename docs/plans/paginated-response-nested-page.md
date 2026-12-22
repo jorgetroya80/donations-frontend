@@ -15,7 +15,7 @@ Frontend currently reads `data.number`, `data.totalPages`, `data.totalElements` 
 
 Upgrade `@jorgetroya80/donations-api-client` from `1.7.1` to the new **major** version once published. Regenerated types: `PagedModel*Response { content, page: PageMetadata }`; old `Page*Response`, `PageableObject`, `SortObject` gone. `package.json:31`.
 
-> Status (2026-06-13): new major **not yet published**. This plan is written ahead; run the upgrade first, then apply code/test changes below.
+> Status: done. The new major shipped and the code reads `data.page?.…`.
 
 ## Files to change
 

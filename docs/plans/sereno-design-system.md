@@ -44,11 +44,11 @@ Task 5 --success-soft pattern (merged, #220)
 
 ### Checkpoint 1
 
-- [ ] `pnpm run check:task` passes with both trailers on the branch, real result reported
-- [ ] Floor guard fails with the `Assertion:` trailer removed (shown in the PR)
-- [ ] Manual check, light and dark: login, dashboard, donors list, new-donation form
-- [ ] Reviewer (not the author) approved both trailers
-- [ ] PR opened: `style(ui): apply Sereno token values`
+- [x] `pnpm run check:task` passes with both trailers on the branch, real result reported
+- [x] Floor guard fails with the `Assertion:` trailer removed (shown in the PR)
+- [x] Manual check, light and dark: login, dashboard, donors list, new-donation form
+- [x] Reviewer (not the author) approved both trailers
+- [x] PR opened: `style(ui): apply Sereno token values`
 
 ### Phase 2: Components (PR 2, branch `style/sereno-controls`, after PR 1 merges)
 
@@ -59,9 +59,9 @@ Task 5 --success-soft pattern (merged, #220)
 
 ### Checkpoint 2
 
-- [ ] `pnpm run check:task` passes
-- [ ] Manual check, both themes: field hover/focus/disabled, primary button hover, outline button hover, status badges, amount columns
-- [ ] PR opened: `style(ui): adjust controls for Sereno tokens`
+- [x] `pnpm run check:task` passes
+- [x] Manual check, both themes: field hover/focus/disabled, primary button hover, outline button hover, status badges, amount columns
+- [x] PR opened: `style(ui): adjust controls for Sereno tokens`
 
 ### Phase 3: Destructive alert (PR 3, branch `style/sereno-alert`, from `main`)
 
@@ -72,7 +72,7 @@ Task 5 --success-soft pattern (merged, #220)
 - [x] `pnpm run check:task` passes, real result reported (bundle budget included)
 - [x] `git diff --stat main` lists only `src/index.css`, `src/components/ui/alert.tsx` and the two docs
 - [x] Manual check, light and dark, of the four usages in the PRD
-- [ ] PR opened: `style(ui): soft fill for destructive alerts`, What / Why / Test plan, login error screenshots before and after in both themes
+- [x] PR opened: `style(ui): soft fill for destructive alerts`, What / Why / Test plan, login error screenshots before and after in both themes
 
 ## Risks and Mitigations
 
@@ -97,13 +97,13 @@ Task 5 --success-soft pattern (merged, #220)
 **Description:** Reword the "No skipped or deleted tests" floor bullet in `CONSTRAINTS.md` to the text in the PRD section "Quality bar change for the ring". In `scripts/floor-guard.mjs`, collect `^Assertion: (.+)$` trailers from branch commit messages, like `Exception:` and `Floor:`. For a removed assertion in an approved path, skip `assertion-removed` when that file's added assertion lines are at least its removed ones. Commit without trailers; add `Floor: <old bullet text>` once the reviewer approves.
 
 **Acceptance criteria:**
-- [ ] Bullet text matches the PRD wording
-- [ ] Removed assertion in a file with a matching `Assertion:` trailer and equal or more added assertions: not flagged
-- [ ] Removed assertion with no trailer, or with fewer added than removed: still flagged
+- [x] Bullet text matches the PRD wording
+- [x] Removed assertion in a file with a matching `Assertion:` trailer and equal or more added assertions: not flagged
+- [x] Removed assertion with no trailer, or with fewer added than removed: still flagged
 
 **Verification:**
-- [ ] Throwaway branch: change one `expect(` value in a test, run `node scripts/floor-guard.mjs` with and without the trailer, record both outputs for the PR body
-- [ ] `pnpm run check:task` passes once the `Floor:` trailer is on the branch
+- [x] Throwaway branch: change one `expect(` value in a test, run `node scripts/floor-guard.mjs` with and without the trailer, record both outputs for the PR body
+- [x] `pnpm run check:task` passes once the `Floor:` trailer is on the branch
 
 **Dependencies:** None
 
@@ -116,13 +116,13 @@ Task 5 --success-soft pattern (merged, #220)
 **Description:** Replace `:root` and `.dark` values in `src/index.css` with the PRD tables (stopgap `--primary` `#1C4BCB`, ring `oklch(0.491 0.216 264.52)` light and `oklch(0.726 0.141 267.25)` dark). Update both ring comments in `src/index.css` and the two comment lines above the assertions in `tests/focus-ring.test.ts`. Replace the two pinned `--ring` strings with the new values. Commit carries `Assertion: tests/focus-ring.test.ts` once approved.
 
 **Acceptance criteria:**
-- [ ] Every token in both PRD tables has its new value; no token added or removed
-- [ ] `tests/focus-ring.test.ts` has the same number of assertions as `main`, pinned to the new ring values
-- [ ] Ring comments read `6.63:1 on --background, 6.07:1 on --muted` (light) and `6.61:1 on --card, 7.46:1 on --background` (dark)
+- [x] Every token in both PRD tables has its new value; no token added or removed
+- [x] `tests/focus-ring.test.ts` has the same number of assertions as `main`, pinned to the new ring values
+- [x] Ring comments read `6.63:1 on --background, 6.07:1 on --muted` (light) and `6.61:1 on --card, 7.46:1 on --background` (dark)
 
 **Verification:**
-- [ ] `pnpm run check:task` passes (focus-ring test, coverage, bundle unaffected)
-- [ ] Manual: `pnpm dev`, both themes, on login, dashboard, donors list, new-donation form. Tab through a form: ring is blue and visible
+- [x] `pnpm run check:task` passes (focus-ring test, coverage, bundle unaffected)
+- [x] Manual: `pnpm dev`, both themes, on login, dashboard, donors list, new-donation form. Tab through a form: ring is blue and visible
 
 **Dependencies:** Task 1
 
@@ -135,13 +135,13 @@ Task 5 --success-soft pattern (merged, #220)
 **Description:** Inputs, selects, textareas and outline buttons get a transparent background in both themes (PRD 2.1 and 2.5). In `input.tsx` and `textarea.tsx`: `disabled:bg-input/50` → `disabled:bg-muted`, drop `dark:disabled:bg-input/80` and `dark:bg-input/30`. In `select.tsx`: drop `dark:bg-input/30` and `dark:hover:bg-input/50`. Outline variant in `button.tsx`: `bg-background` → `bg-transparent`, drop `dark:bg-input/30` and `dark:hover:bg-input/50`; keep `hover:bg-muted aria-expanded:bg-muted`.
 
 **Acceptance criteria:**
-- [ ] `grep -rn "bg-input/" src/components/ui` returns nothing
-- [ ] Fields read as outlined, not filled, in dark mode; disabled fields show `--muted`
-- [ ] Outline button hover and open state use `--muted` in both themes
+- [x] `grep -rn "bg-input/" src/components/ui` returns nothing
+- [x] Fields read as outlined, not filled, in dark mode; disabled fields show `--muted`
+- [x] Outline button hover and open state use `--muted` in both themes
 
 **Verification:**
-- [ ] `pnpm run check:task` passes
-- [ ] Manual: a form with a disabled field and a select, plus an outline button, in both themes, on page and on a card
+- [x] `pnpm run check:task` passes
+- [x] Manual: a form with a disabled field and a select, plus an outline button, in both themes, on page and on a card
 
 **Dependencies:** Task 2
 
@@ -154,13 +154,13 @@ Task 5 --success-soft pattern (merged, #220)
 **Description:** Add `--primary-hover` (`oklch(0.437 0.19 264.58)` light, `oklch(0.789 0.106 267.95)` dark) and `--color-primary-hover: var(--primary-hover)` in `@theme inline`. Use `hover:bg-primary-hover` in the default variant of `button.tsx` and `[a]:hover:bg-primary-hover` in the default variant of `badge.tsx`. Then move light `--primary` to `oklch(0.491 0.216 264.52)`.
 
 **Acceptance criteria:**
-- [ ] No `bg-primary/80` in `src/components/ui/`
-- [ ] Light `--primary` is `#1F4FD8`
-- [ ] Ring classes stay full opacity (`tests/focus-ring.test.ts` scans `src`)
+- [x] No `bg-primary/80` in `src/components/ui/`
+- [x] Light `--primary` is `#1F4FD8`
+- [x] Ring classes stay full opacity (`tests/focus-ring.test.ts` scans `src`)
 
 **Verification:**
-- [ ] `pnpm run check:task` passes
-- [ ] Manual: hover a primary button in both themes. PR body states 6.63:1, 8.27:1 and 9.22:1
+- [x] `pnpm run check:task` passes
+- [x] Manual: hover a primary button in both themes. PR body states 6.63:1, 8.27:1 and 9.22:1
 
 **Dependencies:** Task 2
 
@@ -173,13 +173,13 @@ Task 5 --success-soft pattern (merged, #220)
 **Description:** Add `--success-soft` (`oklch(0.959 0.021 156.82)` light, `oklch(0.298 0.051 159.7)` dark) and its `--color-success-soft` mapping. Add a `success` variant to `badge.tsx`: `bg-success-soft text-success`. "Activo" uses `success`, "Inactivo" uses `secondary`, in `donors-page.tsx` and `users-page.tsx` (users "Inactivo" is `destructive` today).
 
 **Acceptance criteria:**
-- [ ] "Activo" renders the `success` variant, "Inactivo" the `secondary` variant, on both pages
-- [ ] No status uses the `default` badge variant
-- [ ] A test asserts the variant per status (page tests, or `badge.tsx` if pages don't cover status)
+- [x] "Activo" renders the `success` variant, "Inactivo" the `secondary` variant, on both pages
+- [x] No status uses the `default` badge variant
+- [x] A test asserts the variant per status (page tests, or `badge.tsx` if pages don't cover status)
 
 **Verification:**
-- [ ] `pnpm run check:task` passes, changed-line coverage included
-- [ ] Manual: donors and users lists in both themes
+- [x] `pnpm run check:task` passes, changed-line coverage included
+- [x] Manual: donors and users lists in both themes
 
 **Dependencies:** Task 4 (same `index.css` and `badge.tsx` edits)
 
@@ -192,13 +192,13 @@ Task 5 --success-soft pattern (merged, #220)
 **Description:** Add an alignment option to `SortableTh` (default unchanged) that puts `text-right` on the `<th>` and right-aligns its inner flex button. Use it for the amount header, and add `text-right` to the amount `TableCell`, in `donations-page.tsx` and `expenses-page.tsx`.
 
 **Acceptance criteria:**
-- [ ] Amount header label, sort indicator and cells align right on both pages
-- [ ] Other `SortableTh` uses render unchanged
-- [ ] A test covers the new option
+- [x] Amount header label, sort indicator and cells align right on both pages
+- [x] Other `SortableTh` uses render unchanged
+- [x] A test covers the new option
 
 **Verification:**
-- [ ] `pnpm run check:task` passes (changed-line coverage)
-- [ ] Manual: donations and expenses lists, sort by amount still works
+- [x] `pnpm run check:task` passes (changed-line coverage)
+- [x] Manual: donations and expenses lists, sort by amount still works
 
 **Dependencies:** None (ships in PR 2)
 
