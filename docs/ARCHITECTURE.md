@@ -514,6 +514,34 @@ const data = await createDonation({ body, client, throwOnError: true }).then(
 
 ---
 
+## Styling & Design Tokens (Sereno)
+
+Sereno is the app's visual system: a set of color, radius and motion tokens. It is always on. There is no flag or provider to enable it.
+
+**Where it lives.** All tokens are in [`src/index.css`](../src/index.css):
+
+- `:root` holds the light values, `.dark` the dark values. Colors are `oklch()`.
+- `@theme inline` maps each token to a Tailwind utility: `--primary` becomes `bg-primary`, `text-primary`, `ring-primary`; `--primary-hover` becomes `hover:bg-primary-hover`; `--success-soft` becomes `bg-success-soft`.
+- The `@layer base` block paints `body` with `bg-background text-foreground` and sets the default border and outline colors.
+
+**Light and dark.** The `.dark` class on `<html>` switches every token at once. An inline script in `index.html` sets it before first paint. `ThemeProvider` (`src/features/theme/theme-context.tsx`) then keeps it in sync with the toggle and the OS preference, and sets `color-scheme` so native controls match.
+
+**Using it.**
+
+- Use token utilities (`bg-card`, `text-muted-foreground`, `border-border`, `bg-destructive-soft`). Do not use raw palette colors (`bg-blue-600`) or hex values: they do not switch with the theme.
+- Reuse the variants in `src/components/ui/`: status badges use `success` (active) and `secondary` (inactive); error alerts use `variant="destructive"`.
+- Amount columns align right: `SortableTh align="right"` plus right-aligned cells.
+
+**Adding or changing a token.**
+
+1. Set the value in both `:root` and `.dark`.
+2. Map it in `@theme inline` as `--color-<name>: var(--<name>)`.
+3. Check text contrast in both themes (4.5:1 for body text, 3:1 for UI parts).
+
+**Guards.** `tests/focus-ring.test.ts` fails if the focus ring (`ring-ring`, `ring-destructive`) gets an alpha. Below full opacity the ring drops under the WCAG 3:1 minimum. `tests/reduced-motion.test.ts` guards the `prefers-reduced-motion` block.
+
+Background and decisions: `docs/PRD-sereno-design-system.md`, `docs/PRD-sereno-alert.md`.
+
 ## Testing Architecture
 
 ```mermaid
