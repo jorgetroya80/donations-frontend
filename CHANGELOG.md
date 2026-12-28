@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.25](https://github.com/jorgetroya80/donations-frontend/compare/donations-frontend-v0.3.24...donations-frontend-v0.3.25) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump es-toolkit to 1.53.1 ([#238](https://github.com/jorgetroya80/donations-frontend/issues/238)) ([c97c0c5](https://github.com/jorgetroya80/donations-frontend/commit/c97c0c58c6edf66e9809b981c9d73ce1aa2aaadd))
+* **deps:** bump vite to 8.1.7 ([#235](https://github.com/jorgetroya80/donations-frontend/issues/235)) ([e94a40a](https://github.com/jorgetroya80/donations-frontend/commit/e94a40aa6ff6d8571a1c1f94fe24a0e87fda0b22))
+
 ## [0.3.24](https://github.com/jorgetroya80/donations-frontend/compare/donations-frontend-v0.3.23...donations-frontend-v0.3.24) (2026-12-01)
 
 
